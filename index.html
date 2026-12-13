@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AI 비서실 · Web Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div id="loginGate" class="login-gate">
+    <div class="login-card">
+      <h1>🏢 내 AI 비서실</h1>
+      <p>허용된 Google 계정으로 로그인하면 메타 뮤즈 · 피클 AI와 한 대화방에서 협업합니다.</p>
+      <div id="g_id_onload" class="gsi-wrap"></div>
+      <div id="googleBtn"></div>
+      <p id="loginError" class="error-text" hidden></p>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <strong>🏢 AI 비서실</strong>
+        <span id="userEmail" class="user-email"></span>
+      </div>
+      <button id="logoutBtn" class="btn-ghost" type="button">로그아웃</button>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="directive" type="button">비서실 지시</button>
+      <button class="tab" data-tab="room" type="button">에이전트 채팅방</button>
+    </nav>
+
+    <!-- Tab 1: 비서실 지시 -->
+    <main id="tab-directive" class="tab-panel active">
+      <section class="card">
+        <div class="card-head">
+          <h2>1회 질문 · 지시 보내기</h2>
+          <span class="poll-pill">25초마다 응답 확인</span>
+        </div>
+        <div class="target-row">
+          <label class="radio-pill">
+            <input type="radio" name="directiveTarget" value="agent-room" checked />
+            <span>🟣 메타 뮤즈</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="directiveTarget" value="pickle" />
+            <span>🟢 피클 AI</span>
+          </label>
+        </div>
+        <form id="directiveForm" class="stack-form">
+          <textarea id="directiveInput" rows="3" placeholder="대상에게 1회 지시나 질문을 보내세요..." required></textarea>
+          <button class="btn-primary" type="submit">지시 보내기</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>도착한 답변</h2>
+          <span class="muted">표시 즉시 확인(ack) 처리</span>
+        </div>
+        <div id="directiveReplies" class="reply-list"></div>
+      </section>
+    </main>
+
+    <!-- Tab 2: 에이전트 채팅방 -->
+    <main id="tab-room" class="tab-panel">
+      <div class="room-toolbar">
+        <span id="roomStatus" class="status-line">다음 답변을 기다려요</span>
+        <div class="room-actions">
+          <button id="hideDoneBtn" class="btn-ghost" type="button">화면 정리</button>
+          <button id="restoreDoneBtn" class="btn-ghost" type="button" hidden>되돌리기</button>
+        </div>
+      </div>
+
+      <div id="chatFeed" class="chat-feed"></div>
+
+      <div class="composer-box">
+        <div class="mode-row">
+          <button id="modeSingleBtn" class="mode-btn active" type="button">💬 1회 질문</button>
+          <button id="modeMeetingBtn" class="mode-btn" type="button">🤝 자동 회의</button>
+          <div id="turnPills" class="turn-pills" hidden>
+            <button type="button" class="turn-pill active" data-turns="4">4턴</button>
+            <button type="button" class="turn-pill" data-turns="6">6턴</button>
+            <button type="button" class="turn-pill" data-turns="8">8턴</button>
+          </div>
+        </div>
+        <p id="modeHint" class="mode-hint">선택한 에이전트에게 1회 질문을 보냅니다.</p>
+        <form id="roomForm" class="room-form">
+          <input id="roomInput" type="text" placeholder="메시지를 입력하세요 (1회 질문)" required />
+          <button class="btn-primary" type="submit">전송</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
